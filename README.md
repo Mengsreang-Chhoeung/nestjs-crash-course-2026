@@ -29,6 +29,8 @@ part below matches a section of the build.
 8. [API Documentation with Swagger](docs/08-api-documentation-swagger.md)
 9. [Architecture Review](docs/09-architecture-review.md)
 
+**Bonus:** [Deploying to Sabay Cloud+ (Run App)](docs/bonus-deploying-to-sabay-cloud-plus.md)
+
 ## What you'll build
 
 ```text

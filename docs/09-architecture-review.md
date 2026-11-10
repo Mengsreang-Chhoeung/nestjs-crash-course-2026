@@ -72,11 +72,15 @@ patterns.
 
 ## 4. Where to Go Next
 
+Curious how an API like this one actually goes live? See the
+[bonus: deploying to Sabay Cloud+](bonus-deploying-to-sabay-cloud-plus.md)
+for the basic Run App flow.
+
 If you want to go from "I can build a small API" to "I can build a
 production-style e-commerce API, live, with a cohort" — including proper
-authentication, authorization, payments (Bakong), and deployment (Sabay
-Cloud) — that's exactly what the paid, live cohort this crash course
-funnels into covers, over 3 months.
+authentication, authorization, payments (Bakong), and **production-grade
+deployment** (Sabay Cloud) — that's exactly what the paid, live cohort
+this crash course funnels into covers, over 3 months.
 
 ---
 
