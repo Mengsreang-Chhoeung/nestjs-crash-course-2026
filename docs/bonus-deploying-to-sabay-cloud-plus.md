@@ -41,7 +41,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY . .
-RUN npx prisma generate
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
 RUN npm run build
 
 FROM node:20-alpine
@@ -50,19 +50,33 @@ ENV NODE_ENV=production
 COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/generated ./generated
 COPY prisma ./prisma
 EXPOSE 3000
 CMD ["node", "dist/main"]
 ```
 
+Add a `.dockerignore` next to it, so your local dependencies, build
+output, and `.env` secrets stay out of the image build:
+
+```text
+# .dockerignore
+node_modules
+dist
+.env
+src/generated
+```
+
+- `prisma.config.ts` requires `DATABASE_URL` even for `prisma generate`,
+  which never connects to the database. The placeholder value satisfies it
+  during the build and isn't saved in the image.
 - The app already reads its port from `process.env.PORT` (see
   [`main.ts`](../examples/task-management-api/src/main.ts)) and connects
   to Postgres via `DATABASE_URL` — both get set as env vars on Run App,
   not baked into the image.
-- `generated/prisma` is Prisma's generated client output (see
-  [Part 6](06-database-integration.md)); copy it from the build stage so
-  the production image doesn't need `prisma generate` at runtime.
+- Prisma's generated client lives in `src/generated/prisma` (see
+  [Part 6](06-database-integration.md)), so `npm run build` compiles it
+  into `dist/` with the rest of the app. The production stage doesn't need
+  to copy it separately or run `prisma generate`.
 
 ## 3. Building and Pushing the Image
 
